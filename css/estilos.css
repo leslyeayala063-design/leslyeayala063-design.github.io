@@ -128,3 +128,97 @@ footer i {
   color: #173A5E;
   margin: 0;
 }
+
+/* ===== Diseño adaptable a celular ===== */
+*, *::before, *::after {
+  box-sizing: border-box;
+}
+
+img {
+  max-width: 100%;
+  height: auto;
+}
+
+@media (max-width: 800px) {
+  body { font-size: 16px; }
+
+  /* Menú: logo arriba y opciones en lista */
+  .Menu {
+    flex-direction: column;
+    align-items: flex-start;
+    padding: 12px 20px;
+  }
+
+  .Menu .logo {
+    height: 48px;
+    width: auto;
+    flex-shrink: 0;
+  }
+
+  .Menu ul {
+    flex-direction: column;
+    flex-wrap: nowrap;
+    gap: 0;
+    width: 100%;
+    padding: 8px 0 0;
+  }
+
+  .Menu li {
+    border-top: 1px solid rgba(255, 255, 255, 0.25);
+  }
+
+  .Menu a {
+    display: block;
+    padding: 12px 0;
+  }
+
+  /* Contenido */
+  main { padding: 20px 16px; }
+  .panel { padding: 20px 18px; }
+  h1 { font-size: 28px; }
+
+  /* Columnas a una sola columna */
+  .presentacion,
+  .dos-columnas {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 24px;
+  }
+
+  .presentacion .texto,
+  .dos-columnas .contenido {
+    width: 100%;
+  }
+
+  .presentacion img {
+    width: 100%;
+    max-width: 320px;
+  }
+
+  .dos-columnas .lateral {
+    width: 100%;
+    max-width: 280px;
+  }
+
+  /* Tarjetas una debajo de otra */
+  .fila { flex-direction: column; }
+
+  .tarjeta {
+    flex: 1 1 auto;
+    width: 100%;
+  }
+
+  /* Tablas con desplazamiento si no caben */
+  table {
+    display: block;
+    overflow-x: auto;
+  }
+
+  th, td {
+    padding: 8px;
+    font-size: 15px;
+  }
+
+  /* Pie de página */
+  footer { padding: 24px 16px; }
+}
