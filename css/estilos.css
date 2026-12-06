@@ -6,24 +6,26 @@ body {
   flex-direction: column;
 }
 
-main {
-  flex: 1;
+*, *::before, *::after {
+  box-sizing: border-box;
 }
 
-.Menu {
-  background-color: #6240B8;
+img {
+  max-width: 100%;
+  height: auto;
 }
 
+/* ===== Menú ===== */
 .Menu {
   background-color: #6240B8;
   display: flex;
-  justify-content: space-between;  
-  align-items: center;             
+  justify-content: space-between;
+  align-items: center;
   padding: 0 40px;
 }
 
 .Menu .logo {
-  height: 56px;      
+  height: 56px;
   width: auto;
   display: block;
 }
@@ -36,6 +38,7 @@ main {
   margin: 0;
   padding: 20px 0;
 }
+
 .Menu a {
   color: #FFFFFF;
   text-decoration: none;
@@ -45,7 +48,15 @@ main {
   color: hsl(103, 86%, 47%);
 }
 
+/* Botón de 3 rayitas: oculto en computadora */
+.toggle,
+.burger {
+  display: none;
+}
+
+/* ===== Contenido ===== */
 main {
+  flex: 1;
   padding: 32px 40px;
 }
 
@@ -88,12 +99,11 @@ main {
   border-radius: 8px;
 }
 
-img { max-width: 100%; height: auto; }
-
 table { width: 100%; border-collapse: collapse; }
 th, td { border: 1px solid #C9D2DC; padding: 10px; text-align: left; }
 th { background-color: #6240B8; color: #FFFFFF; }
 
+/* ===== Pie de página ===== */
 footer {
   background-color: #6240B8;
   color: #FFFFFF;
@@ -118,6 +128,7 @@ footer i {
   margin-right: 6px;
 }
 
+/* ===== Página de error 403 ===== */
 .error {
   text-align: center;
 }
@@ -130,22 +141,12 @@ footer i {
 }
 
 /* ===== Diseño adaptable a celular ===== */
-*, *::before, *::after {
-  box-sizing: border-box;
-}
-
-img {
-  max-width: 100%;
-  height: auto;
-}
-
 @media (max-width: 800px) {
   body { font-size: 16px; }
 
-  /* Menú: logo arriba y opciones en lista */
+  /* Menú: logo y botón en una fila; las opciones se ocultan */
   .Menu {
-    flex-direction: column;
-    align-items: flex-start;
+    flex-wrap: wrap;
     padding: 12px 20px;
   }
 
@@ -155,7 +156,16 @@ img {
     flex-shrink: 0;
   }
 
+  .burger {
+    display: block;
+    color: #FFFFFF;
+    font-size: 30px;
+    padding: 6px 10px;
+    cursor: pointer;
+  }
+
   .Menu ul {
+    display: none;
     flex-direction: column;
     flex-wrap: nowrap;
     gap: 0;
@@ -163,11 +173,16 @@ img {
     padding: 8px 0 0;
   }
 
+  /* Al tocar las 3 rayitas, se muestra el menú */
+  .toggle:checked ~ ul {
+    display: flex;
+  }
+
   .Menu li {
     border-top: 1px solid rgba(255, 255, 255, 0.25);
   }
 
-  .Menu a {
+  .Menu ul a {
     display: block;
     padding: 12px 0;
   }
